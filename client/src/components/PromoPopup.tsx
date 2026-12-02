@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { asset } from '../lib/asset';
 
 const KEY = 'carmen-popup-promo';
 
@@ -59,7 +60,7 @@ export function PromoPopup() {
             onClick={(e) => e.stopPropagation()}
             className="trama-huellas trama-clara relative w-full max-w-[460px] overflow-hidden rounded-[2rem] bg-pine text-center text-white shadow-card-hover [--trama-opacidad:0.12]"
           >
-            <img src="/promos/perro-gato.jpg" alt="Perro y gatito" className="mx-auto mt-8 h-40 w-40 rounded-full border-[5px] border-[#ffd84d] object-cover shadow-card" />
+            <img src={asset('/promos/perro-gato.jpg')} alt="Perro y gatito" className="mx-auto mt-8 h-40 w-40 rounded-full border-[5px] border-[#ffd84d] object-cover shadow-card" />
             <div className="px-7 pb-8 pt-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#ffd84d]">¡Promo del mes!</p>
               <h2 className="font-editorial mt-2 text-[2.8rem] leading-[0.95]">

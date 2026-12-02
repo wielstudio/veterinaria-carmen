@@ -1,4 +1,5 @@
 import { getConfig } from '../lib/config';
+import { asset } from '../lib/asset';
 
 export interface ServicioVeterinario {
   id: string;
@@ -79,7 +80,7 @@ export const CLINICA = {
     },
   ] as HorarioDia[],
   hero: {
-    imagen: '/images/hero-consulta.jpg',
+    imagen: asset('/images/hero-consulta.jpg'),
     imagenAlt:
       'Veterinaria revisando con calma a un perro en Centro Veterinario del Carmen',
   },
@@ -101,7 +102,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Manejo respetuoso para perros y gatos sensibles',
       'Plan de seguimiento claro por escrito o WhatsApp',
     ],
-    imagen: '/images/servicio-clinica.jpg',
+    imagen: asset('/images/servicio-clinica.jpg'),
     imagenAlt: 'Consulta clínica tranquila con un perro en consultorio luminoso',
     consultaWhatsapp:
       'Hola, quiero consultar para sacar un turno de Clínica Médica.',
@@ -121,7 +122,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Control antiparasitario interno y externo',
       'Certificados de salud y libreta sanitaria al día',
     ],
-    imagen: '/images/servicio-vacunas.jpg',
+    imagen: asset('/images/servicio-vacunas.jpg'),
     imagenAlt: 'Atención preventiva amigable para gatos en tabla de madera',
     consultaWhatsapp:
       'Hola, quiero consultar por vacunación y prevención para mi mascota.',
@@ -141,7 +142,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Dermatología clínica y manejo de alergias crónicas',
       'Historia clínica compartida entre cabecera y especialista',
     ],
-    imagen: '/images/galeria-recepcion-nueva.jpg',
+    imagen: asset('/images/galeria-recepcion-nueva.jpg'),
     imagenAlt: 'Sala de espera serena para consultas con especialistas',
     consultaWhatsapp:
       'Hola, necesito consultar por un turno con especialista.',
@@ -161,7 +162,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Ecografías y estudios por imágenes coordinados',
       'Controles evolutivos para pacientes senior o crónicos',
     ],
-    imagen: '/images/servicio-diagnostico.jpg',
+    imagen: asset('/images/servicio-diagnostico.jpg'),
     imagenAlt: 'Sala de diagnóstico veterinario moderna y tranquila',
     consultaWhatsapp:
       'Hola, quiero consultar por estudios de diagnóstico o seguimiento.',
@@ -181,7 +182,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Monitoreo multiparamétrico continuo',
       'Control postoperatorio y seguimiento telefónico',
     ],
-    imagen: '/images/servicio-cirugia.jpg',
+    imagen: asset('/images/servicio-cirugia.jpg'),
     imagenAlt: 'Quirófano veterinario limpio con luz suave y equipamiento moderno',
     consultaWhatsapp:
       'Hola, quiero consultar por una evaluación o turno de cirugía.',
@@ -201,7 +202,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
       'Alimentos medicados y dietas de prescripción',
       'Guía práctica de administración en casa',
     ],
-    imagen: '/images/galeria-farmacia.jpg',
+    imagen: asset('/images/galeria-farmacia.jpg'),
     imagenAlt: 'Sector de farmacia veterinaria y nutrición con estantes de madera',
     consultaWhatsapp:
       'Hola, quiero consultar por farmacia veterinaria o asesoramiento nutricional.',
@@ -211,7 +212,7 @@ export const SERVICIOS: ServicioVeterinario[] = [
 export const GALERIA_FOTOS: FotoGaleria[] = [
   {
     id: 'foto-1',
-    src: '/images/servicio-clinica.jpg',
+    src: asset('/images/servicio-clinica.jpg'),
     alt: 'Consulta clínica tranquila con un golden retriever en Centro Veterinario del Carmen',
     titulo: 'Consultorio principal',
     categoria: 'Clínica Médica',
@@ -220,7 +221,7 @@ export const GALERIA_FOTOS: FotoGaleria[] = [
   },
   {
     id: 'foto-2',
-    src: '/images/servicio-vacunas.jpg',
+    src: asset('/images/servicio-vacunas.jpg'),
     alt: 'Atención felina amigable con gato tranquilo en consultorio',
     titulo: 'Atención felina amigable',
     categoria: 'Manejo Sin Estrés',
@@ -229,7 +230,7 @@ export const GALERIA_FOTOS: FotoGaleria[] = [
   },
   {
     id: 'foto-3',
-    src: '/images/galeria-recepcion-nueva.jpg',
+    src: asset('/images/galeria-recepcion-nueva.jpg'),
     alt: 'Recepción luminosa de Centro Veterinario del Carmen en Parque Chacabuco',
     titulo: 'Recepción en Emilio Mitre',
     categoria: 'Espacios',
@@ -238,7 +239,7 @@ export const GALERIA_FOTOS: FotoGaleria[] = [
   },
   {
     id: 'foto-4',
-    src: '/images/servicio-diagnostico.jpg',
+    src: asset('/images/servicio-diagnostico.jpg'),
     alt: 'Área de diagnóstico y seguimiento clínico equipada',
     titulo: 'Sala de diagnóstico',
     categoria: 'Equipamiento',
@@ -247,7 +248,7 @@ export const GALERIA_FOTOS: FotoGaleria[] = [
   },
   {
     id: 'foto-5',
-    src: '/images/servicio-cirugia.jpg',
+    src: asset('/images/servicio-cirugia.jpg'),
     alt: 'Quirófano equipado y sala de recuperación',
     titulo: 'Quirófano y recuperación',
     categoria: 'Cirugía Segura',
@@ -256,7 +257,7 @@ export const GALERIA_FOTOS: FotoGaleria[] = [
   },
   {
     id: 'foto-6',
-    src: '/images/galeria-farmacia.jpg',
+    src: asset('/images/galeria-farmacia.jpg'),
     alt: 'Farmacia veterinaria y asesoramiento nutricional',
     titulo: 'Farmacia y nutrición',
     categoria: 'Cuidado Diario',

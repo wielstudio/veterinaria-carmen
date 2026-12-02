@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Hueso, Huella } from './ui/Decoracion';
 import { buildWhatsappUrl } from '../data/clinica';
+import { asset } from '../lib/asset';
 
 interface Slide {
   id: string;
@@ -31,9 +32,9 @@ const btn =
 export const SLIDES: Slide[] = [
   {
     id: 'vacunas-15',
-    fondo: '/images/servicio-vacunas.jpg',
+    fondo: asset('/images/servicio-vacunas.jpg'),
     tinte: 'from-pine/95 via-pine/80 to-pine/30',
-    foto: { src: '/promos/perro-gato.jpg', alt: 'Perro y gatito listos para vacunarse', forma: 'circulo' },
+    foto: { src: asset('/promos/perro-gato.jpg'), alt: 'Perro y gatito listos para vacunarse', forma: 'circulo' },
     contenido: (
       <>
         <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffd84d]">Del 17 al 30 de junio</p>
@@ -55,9 +56,9 @@ export const SLIDES: Slide[] = [
   },
   {
     id: 'peluqueria',
-    fondo: '/images/galeria-recepcion.jpg',
+    fondo: asset('/images/galeria-recepcion.jpg'),
     tinte: 'from-[#0f4aa8]/95 via-[#1558c0]/88 to-[#1558c0]/45',
-    foto: { src: '/promos/antes-despues.jpg', alt: 'Perro antes y después de la peluquería', forma: 'polaroid' },
+    foto: { src: asset('/promos/antes-despues.jpg'), alt: 'Perro antes y después de la peluquería', forma: 'polaroid' },
     contenido: (
       <>
         <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffd84d]">Mirá los trabajos de la semana</p>
@@ -83,7 +84,7 @@ export const SLIDES: Slide[] = [
   },
   {
     id: 'vacunas-perros-gatos',
-    fondo: '/images/galeria-gato.jpg',
+    fondo: asset('/images/galeria-gato.jpg'),
     tinte: 'from-[#0c3a8a]/95 via-[#1654b8]/88 to-[#1654b8]/40',
     contenido: (
       <>

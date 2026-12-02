@@ -13,7 +13,7 @@ const Admin = lazy(() => import('./pages/Admin'));
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ConfigProvider>
         <CartProvider>
           <Routes>
