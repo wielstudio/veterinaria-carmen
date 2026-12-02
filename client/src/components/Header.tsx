@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CLINICA, buildWhatsappUrl } from '../data/clinica';
-import { obtenerEstadoApertura } from '../utils/horarios';
+import { telHref } from '../data/clinica';
+import { useConfig } from '../lib/ConfigContext';
+import { CartButton } from './tienda/CartButton';
+import { LogoCarmen } from './ui/LogoCarmen';
+import { SelectorPaleta } from './ui/SelectorPaleta';
 import { SERENE_EASE } from './ui/Reveal';
 
-const NAV_LINKS = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Nuestro enfoque', href: '#enfoque' },
-  { label: 'Espacios', href: '#galeria' },
-  { label: 'Visitanos', href: '#ubicacion' },
+export const NAV_LINKS = [
+  { label: 'Servicios', to: '/#servicios' },
+  { label: 'Espacios', to: '/#galeria' },
+  { label: 'Tienda', to: '/tienda' },
+  { label: 'Turnos', to: '/turnos' },
+  { label: 'Promos', to: '/promociones' },
+  { label: 'Visitanos', to: '/#ubicacion' },
 ];
+
+const claseNav =
+  'relative py-1 text-[15.5px] font-semibold text-pine transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-caramel after:transition-all after:duration-300 hover:text-pine hover:after:w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel';
 
 export function BotanicalSprig({ className = '' }: { className?: string }) {
   return (
@@ -44,7 +53,7 @@ export function BotanicalSprig({ className = '' }: { className?: string }) {
 export function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [estado, setEstado] = useState(() => obtenerEstadoApertura());
+  const { config } = useConfig();
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -55,13 +64,6 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setEstado(obtenerEstadoApertura());
-    }, 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuAbierto(false);
     };
@@ -69,17 +71,13 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const whatsappUrl = buildWhatsappUrl(
-    'Hola, quiero sacar un turno en Centro Veterinario del Carmen.'
-  );
-
   return (
     <>
       <header
         className={`sticky top-0 z-40 border-b transition-all duration-300 ${
           scrolled
-            ? 'border-[rgba(48,80,74,0.16)] bg-[#f2ede4]/88 shadow-[0_8px_28px_rgba(35,60,55,0.06)] backdrop-blur-md'
-            : 'border-[rgba(48,80,74,0.12)] bg-[#f2ede4]'
+            ? 'border-pine/16 bg-nav/90 shadow-[0_8px_28px_rgba(42,22,112,0.12)] backdrop-blur-md'
+            : 'border-pine/12 bg-nav'
         }`}
       >
         <div
@@ -87,61 +85,41 @@ export function Header() {
             scrolled ? 'h-[74px] sm:h-[82px]' : 'h-[88px] sm:h-[104px]'
           }`}
         >
-          {/* Izquierda: ícono botánico + wordmark serif/sans */}
-          <a
-            href="#inicio"
-            className="flex items-center gap-3 text-[#30504a] transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cf9c72]"
+          {/* Izquierda: logo de Del Carmen */}
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0 })}
+            className="flex items-center gap-3 text-pine transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel"
           >
-            <BotanicalSprig className="h-7 w-7 text-[#30504a]" />
-            <span className="flex flex-col leading-none">
-              <span className="font-editorial text-[22px] font-normal tracking-[-0.02em] text-[#30504a] sm:text-[25px]">
-                del carmen
-              </span>
-              <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.22em] text-[#30504a]/75">
-                Centro Veterinario
-              </span>
-            </span>
-          </a>
+            <LogoCarmen
+              className={`text-pine transition-[height] duration-300 ${scrolled ? 'h-[50px] sm:h-[58px]' : 'h-[58px] sm:h-[74px]'}`}
+            />
+          </Link>
 
-          {/* Centro: 4 links limpios en sentence case */}
+          {/* Centro: links limpios en sentence case */}
           <nav
             aria-label="Navegación principal"
             className="hidden items-center gap-9 lg:flex"
           >
             {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="relative py-1 text-[12.5px] font-normal text-[#30504a]/85 transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#cf9c72] after:transition-all after:duration-300 hover:text-[#30504a] hover:after:w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cf9c72]"
-              >
+              <NavLink key={item.to} to={item.to} end className={claseNav}>
                 {item.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
 
           {/* Derecha: estado + botón rectangular delineado en caramelo (#cf9c72) */}
           <div className="flex items-center gap-5">
-            <span
-              className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#30504a]/75 xl:inline-flex"
-              title="Horario en hora de Buenos Aires"
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  estado.abierto ? 'bg-[#30504a]' : 'bg-[#cf9c72]'
-                }`}
-                aria-hidden="true"
-              />
-              {estado.abierto ? 'Abierto ahora' : 'Cerrado ahora'}
-            </span>
+            <SelectorPaleta className="hidden xl:inline-flex" />
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden min-h-[43px] items-center justify-center border border-[#cf9c72] bg-transparent px-6 py-2.5 text-[12px] font-medium text-[#30504a] transition-all duration-200 hover:bg-[#cf9c72] hover:text-[#f2ede4] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cf9c72] sm:inline-flex"
+            <CartButton />
+
+            <Link
+              to="/turnos"
+              className="hidden min-h-[46px] items-center justify-center rounded-full border-2 border-caramel bg-transparent px-6 py-2.5 text-[14px] font-semibold text-pine transition-all duration-200 hover:bg-caramel hover:text-on-caramel active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel sm:inline-flex"
             >
-              Sacar turno ↗
-            </a>
+              Sacar turno →
+            </Link>
 
             {/* Menú mobile */}
             <button
@@ -149,7 +127,7 @@ export function Header() {
               onClick={() => setMenuAbierto(true)}
               aria-label="Abrir menú"
               aria-expanded={menuAbierto}
-              className="inline-flex h-11 w-11 items-center justify-center border border-[#cf9c72] text-[#30504a] transition-colors hover:bg-[#cf9c72]/15 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cf9c72] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border border-caramel text-pine transition-colors hover:bg-caramel/15 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel lg:hidden"
             >
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path
@@ -172,7 +150,7 @@ export function Header() {
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setMenuAbierto(false)}
-            className="fixed inset-0 z-50 bg-[#233c37]/45 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 z-50 bg-pine-dark/45 backdrop-blur-[2px] lg:hidden"
           >
             <motion.aside
               initial={prefersReducedMotion ? false : { x: '100%' }}
@@ -181,63 +159,56 @@ export function Header() {
               transition={{ duration: 0.28, ease: SERENE_EASE }}
               onClick={(e) => e.stopPropagation()}
               aria-label="Menú móvil"
-              className="ml-auto flex h-full w-[min(86vw,340px)] flex-col justify-between border-l border-[rgba(48,80,74,0.16)] bg-[#f2ede4] p-6"
+              className="ml-auto flex h-full w-[min(86vw,340px)] flex-col justify-between border-l border-pine/16 bg-nav p-6"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[rgba(48,80,74,0.14)] pb-4">
-                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#30504a]/70">
+                <div className="flex items-center justify-between border-b border-pine/14 pb-4">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-pine/70">
                     Menú
                   </span>
                   <button
                     type="button"
                     onClick={() => setMenuAbierto(false)}
                     aria-label="Cerrar menú"
-                    className="inline-flex h-11 w-11 items-center justify-center border border-[#cf9c72] text-[#30504a] transition-colors hover:bg-[#cf9c72] hover:text-[#f2ede4]"
+                    className="inline-flex h-11 w-11 items-center justify-center border border-caramel text-pine transition-colors hover:bg-caramel hover:text-on-caramel"
                   >
                     ✕
                   </button>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#30504a]">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      estado.abierto ? 'bg-[#30504a]' : 'bg-[#cf9c72]'
-                    }`}
-                  />
-                  <span>
-                    {estado.etiqueta} · {estado.detalle}
-                  </span>
+                <div className="mt-5">
+                  <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-pine/70">Paleta de colores</p>
+                  <SelectorPaleta />
                 </div>
 
-                <nav className="mt-6 flex flex-col divide-y divide-[rgba(48,80,74,0.14)] border-y border-[rgba(48,80,74,0.14)]">
+                <nav className="mt-6 flex flex-col divide-y divide-pine/14 border-y border-pine/14">
                   {NAV_LINKS.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
+                    <Link
+                      key={item.to}
+                      to={item.to}
                       onClick={() => setMenuAbierto(false)}
-                      className="font-editorial flex min-h-[54px] items-center justify-between text-2xl text-[#30504a] transition-colors hover:text-[#cf9c72]"
+                      className="font-editorial flex min-h-[54px] items-center justify-between text-2xl text-pine transition-colors hover:text-caramel"
                     >
                       <span>{item.label}</span>
-                      <span className="text-sm text-[#cf9c72]">→</span>
-                    </a>
+                      <span className="text-sm text-caramel">→</span>
+                    </Link>
                   ))}
                 </nav>
               </div>
 
-              <div className="space-y-3 border-t border-[rgba(48,80,74,0.14)] pt-5">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[48px] w-full items-center justify-center bg-[#30504a] px-5 py-3 text-[12px] font-medium text-[#f2ede4] transition-colors hover:bg-[#233c37]"
+              <div className="space-y-3 border-t border-pine/14 pt-5">
+                <Link
+                  to="/turnos"
+                  onClick={() => setMenuAbierto(false)}
+                  className="flex min-h-[48px] w-full items-center justify-center bg-pine px-5 py-3 text-[12px] font-medium text-cream transition-colors hover:bg-pine-dark"
                 >
-                  Sacar turno por WhatsApp ↗
-                </a>
+                  Sacar turno online →
+                </Link>
                 <a
-                  href={CLINICA.telefonoHref}
-                  className="flex min-h-[44px] w-full items-center justify-center border border-[#cf9c72] px-5 py-2.5 text-xs font-medium text-[#30504a] transition-colors hover:bg-[#cf9c72]/15"
+                  href={telHref(config.contacto.telefonoDisplay)}
+                  className="flex min-h-[44px] w-full items-center justify-center border border-caramel px-5 py-2.5 text-xs font-medium text-pine transition-colors hover:bg-caramel/15"
                 >
-                  Tel. {CLINICA.telefonoDisplay}
+                  Tel. {config.contacto.telefonoDisplay}
                 </a>
               </div>
             </motion.aside>

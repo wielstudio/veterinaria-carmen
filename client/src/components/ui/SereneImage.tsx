@@ -26,12 +26,12 @@ export function SereneImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#eae3d5]/60 ${aspectClassName} ${className}`}
+      className={`relative overflow-hidden bg-oat/60 ${aspectClassName} ${className}`}
     >
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-[#eae3d5]"
+          className="absolute inset-0 animate-pulse bg-oat"
         />
       )}
       <img

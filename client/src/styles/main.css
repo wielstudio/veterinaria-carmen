@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Paletas de Centro Veterinario del Carmen, sacadas de los flyers de la clínica (lila, azul, naranja).
+ * Todo el sitio usa estos tokens (bg-pine, text-caramel, border-pine/15…), así que cambiar
+ * <html data-paleta="1|2"> recolorea la página completa.
+ *
+ *   Paleta 1 · Lavanda:        fondos lila, azul real (#194a94) y acento naranja.
+ *   Paleta 2 · Marino y cielo: fondos celestes, azul marino del logo (#17224d) y acento amarillo.
+ */
+@theme {
+  --color-cream: #f7f3ff;
+  --color-oat: #e6dcff;
+  --color-sage: #cfe2ff;
+  --color-pine: #5636b8;
+  --color-pine-dark: #4a2fa3;
+  --color-caramel: #eda23a;
+  --color-caramel-hover: #b06a0e;
+  --color-on-caramel: #2a1670;
+  --color-blue: #1f5fbf;
+  --color-blue-dark: #153f85;
+  --color-blue-soft: #d6e6ff;
+  --color-nav: #e6dcff;
+  --color-whatsapp: #25d366;
+}
+
+:root[data-paleta='2'] {
+  --color-cream: #eaf5fd;
+  --color-oat: #cfe7f8;
+  --color-sage: #a9d3f1;
+  --color-pine: #17224d;
+  --color-pine-dark: #0c1330;
+  --color-caramel: #f2b632;
+  --color-caramel-hover: #946308;
+  --color-on-caramel: #0c1330;
+  --color-blue: #2f6fd0;
+  --color-blue-dark: #17224d;
+  --color-blue-soft: #d3e8fa;
+  --color-nav: #8cc8ee;
+}
+
 @layer base {
   :root {
-    --bg-cream: #f2ede4;
-    --bg-oatmeal: #eae3d5;
-    --bg-sage: #b5cab4;
-    --bg-sage-muted: #95af95;
-    --pine: #30504a;
-    --pine-dark: #233c37;
-    --caramel: #cf9c72;
-    --caramel-hover: #bd885c;
-    --line-pine: rgba(48, 80, 74, 0.16);
-    --line-cream: rgba(242, 237, 228, 0.22);
-
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-cream);
-    color: var(--pine);
+    background-color: var(--color-cream);
+    color: var(--color-pine);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,15 +56,40 @@
   }
 
   body {
-    background-color: var(--bg-cream);
-    color: var(--pine);
+    background-color: var(--color-cream);
+    color: var(--color-pine);
     overflow-x: hidden;
   }
 }
 
+/* Tipografía de títulos: Bricolage Grotesque, como en Las Mascotas de Fede (peso extra-bold y tracking cerrado).
+   Va fuera de @layer para ganarle a los pesos/tracking sueltos de cada título. */
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
+
+.peso-medio {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Bricolage no tiene itálica: el énfasis de los títulos va en color (caramelo) y no en cursiva. */
+.font-editorial em {
+  font-style: normal;
+  color: var(--color-caramel-hover);
+}
+.text-cream .font-editorial em,
+.font-editorial.text-cream em,
+.bg-pine .font-editorial em,
+.bg-pine-dark .font-editorial em,
+[class*='text-cream'] .font-editorial em,
+.font-editorial[class*='text-cream'] em {
+  color: var(--color-caramel);
+}
+
+
 
 .arch-top {
   border-radius: 190px 190px 3px 3px;
@@ -59,11 +112,78 @@
 }
 
 .map-studio-bw {
-  filter: grayscale(0.7) sepia(0.15) hue-rotate(110deg) contrast(0.96);
+  filter: grayscale(0.55) contrast(0.96);
   transition: filter 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .map-studio-bw:hover {
   filter: grayscale(0.25) contrast(1.02);
+}
+
+/* Transición suave al cambiar de paleta (la activa el selector durante medio segundo) */
+html.cambiando-paleta *,
+html.cambiando-paleta *::before,
+html.cambiando-paleta *::after {
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease !important;
+}
+
+::selection {
+  background-color: var(--color-caramel);
+  color: var(--color-on-caramel);
+}
+
+
+/* ───────────── Rediseño amigable: píldoras, sombras, huellas y huesos ───────────── */
+@theme {
+  --shadow-boton: 0 8px 18px -8px color-mix(in srgb, var(--color-pine) 60%, transparent);
+  --shadow-boton-hover: 0 14px 26px -10px color-mix(in srgb, var(--color-pine) 70%, transparent);
+  --shadow-card: 0 10px 30px -14px color-mix(in srgb, var(--color-pine) 38%, transparent), 0 2px 6px -2px color-mix(in srgb, var(--color-pine) 14%, transparent);
+  --shadow-card-hover: 0 22px 44px -18px color-mix(in srgb, var(--color-pine) 48%, transparent), 0 4px 10px -4px color-mix(in srgb, var(--color-pine) 18%, transparent);
+}
+
+/* Trama de huellas (grandes y chicas) y huesos. Se pinta con máscara, así toma el color de la paleta.
+   Uso: agregar la clase a una sección; para fondos oscuros sumar `trama-clara`. */
+.trama-huellas {
+  position: relative;
+  isolation: isolate;
+}
+.trama-huellas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--trama-color, var(--color-pine));
+  background: currentColor;
+  opacity: var(--trama-opacidad, 0.14);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 320 320%22%3E%3Cg transform=%22translate%2880 85%29 rotate%28-20%29 scale%281.45%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28255 55%29 rotate%2824%29 scale%280.62%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%2845 255%29 rotate%2816%29 scale%280.7%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28240 250%29 rotate%28-28%29 scale%281.0%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28165 175%29 rotate%2838%29 scale%280.5%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28190 95%29 rotate%2832%29 scale%281.05%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%2855 175%29 rotate%28-42%29 scale%280.85%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%28285 160%29 rotate%2870%29 scale%280.75%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%28135 285%29 rotate%28-10%29 scale%280.8%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--trama-tam, 340px) repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 320 320%22%3E%3Cg transform=%22translate%2880 85%29 rotate%28-20%29 scale%281.45%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28255 55%29 rotate%2824%29 scale%280.62%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%2845 255%29 rotate%2816%29 scale%280.7%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28240 250%29 rotate%28-28%29 scale%281.0%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28165 175%29 rotate%2838%29 scale%280.5%29 translate%28-32 -32%29%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/g%3E%3Cg transform=%22translate%28190 95%29 rotate%2832%29 scale%281.05%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%2855 175%29 rotate%28-42%29 scale%280.85%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%28285 160%29 rotate%2870%29 scale%280.75%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3Cg transform=%22translate%28135 285%29 rotate%28-10%29 scale%280.8%29 translate%28-32 -14%29%22%3E%3Crect x=%2210%22 y=%229.5%22 width=%2244%22 height=%229%22 rx=%223%22/%3E%3Ccircle cx=%2210%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2210%22 cy=%2219.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%228.5%22 r=%226.8%22/%3E%3Ccircle cx=%2254%22 cy=%2219.5%22 r=%226.8%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--trama-tam, 340px) repeat;
+}
+.trama-clara {
+  --trama-color: var(--color-cream);
+  --trama-opacidad: 0.16;
+}
+.trama-grande {
+  --trama-tam: 560px;
+}
+
+/* Los rótulos pequeños (línea + texto) ahora llevan una huellita en vez de la raya */
+span[aria-hidden='true'].h-px.w-6 {
+  height: 15px;
+  width: 15px;
+  background: var(--color-caramel);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M32 29c-9 0-16 8-16 16 0 6 5 9.5 10.5 9.5 2.2 0 3.7-.9 5.5-.9s3.3.9 5.5.9C43 54.5 48 51 48 45c0-8-7-16-16-16z%22/%3E%3Cellipse cx=%2212.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%28-28 12.5 29%29%22/%3E%3Cellipse cx=%2225%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%28-9 25 15.5%29%22/%3E%3Cellipse cx=%2239%22 cy=%2215.5%22 rx=%226.5%22 ry=%229%22 transform=%22rotate%289 39 15.5%29%22/%3E%3Cellipse cx=%2251.5%22 cy=%2229%22 rx=%226%22 ry=%228.2%22 transform=%22rotate%2828 51.5 29%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Botones y links-botón: píldora (lo que ya trae su propio rounded-* se respeta). Campos: esquinas suaves. */
+:where(button, a[class*='min-h-']):not([class*='rounded']) {
+  border-radius: 9999px;
+}
+:where(input:not([type='checkbox'], [type='radio']), select, textarea):not([class*='rounded']) {
+  border-radius: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {

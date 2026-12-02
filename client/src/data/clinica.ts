@@ -1,3 +1,5 @@
+import { getConfig } from '../lib/config';
+
 export interface ServicioVeterinario {
   id: string;
   numero: string;
@@ -332,7 +334,13 @@ export const RESENAS_GOOGLE: ResenaGoogle[] = [
   },
 ];
 
+/** WhatsApp de la clínica (el número se puede cambiar desde /admin). */
 export function buildWhatsappUrl(mensaje: string): string {
   const texto = encodeURIComponent(mensaje);
-  return `https://wa.me/${CLINICA.whatsappNumero}?text=${texto}`;
+  return `https://wa.me/${getConfig().contacto.whatsappNumero}?text=${texto}`;
+}
+
+/** "011 4089-4150" → "tel:+541140894150" */
+export function telHref(telefono: string): string {
+  return `tel:+54${telefono.replace(/\D/g, '').replace(/^0/, '')}`;
 }
